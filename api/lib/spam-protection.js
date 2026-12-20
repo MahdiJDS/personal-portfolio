@@ -50,3 +50,9 @@ export async function reserveDuplicate(data) {
     key,
   };
 }
+
+// Release a previously reserved duplicate marker (used when sending fails).
+export async function releaseDuplicate(key) {
+  if (!key) return;
+  await redis.del(key);
+}
