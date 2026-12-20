@@ -35,3 +35,18 @@ function createDuplicateKey(data) {
   return `portfolio:contact:duplicate:${hash}`;
 }
 
+
+// Reserve an identical-message marker for a short window.
+// Returns { isDuplicate, key } so callers can release the reservation on failure.
+export async function reserveDuplicate(data) {
+  const key = createDuplicateKey(data);
+  const result = await redis.set(key, "1", {
+    nx: true,
+    ex: DUPLICATE_WINDOW_SECONDS,
+  });
+
+  return {
+    isDuplicate: result === null,
+    key,
+  };
+}
