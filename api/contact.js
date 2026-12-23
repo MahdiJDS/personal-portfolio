@@ -6,3 +6,5 @@ import {
     reserveDuplicate,
     releaseDuplicate,
 } from "./lib/spam-protection.js";
+
+const MAX_BODY_SIZE = 10 * 1024; // 10 KB
