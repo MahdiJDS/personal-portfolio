@@ -69,3 +69,7 @@ async function sendContactEmail({ name, email, message }) {
         }
     );
 }
+
+export default async function handler(req, res) {
+    res.setHeader("Cache-Control", "no-store");
+}
