@@ -81,4 +81,27 @@ export default async function handler(req, res) {
             message: "Method not allowed.",
         });
     }
+
+    if (
+        !req.headers["content-type"]?.includes("application/json")
+    ) {
+        return res.status(415).json({
+            success: false,
+            message: "Content-Type must be application/json.",
+        });
+    }
+
+    const bodySize = Buffer.byteLength(
+        typeof req.body === "string"
+            ? req.body
+            : JSON.stringify(req.body ?? {}),
+        "utf8"
+    );
+
+    if (bodySize > MAX_BODY_SIZE) {
+        return res.status(413).json({
+            success: false,
+            message: "Request body is too large.",
+        });
+    }
 }
