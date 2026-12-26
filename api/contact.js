@@ -72,4 +72,13 @@ async function sendContactEmail({ name, email, message }) {
 
 export default async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
+
+    if (req.method !== "POST") {
+        res.setHeader("Allow", "POST");
+
+        return res.status(405).json({
+            success: false,
+            message: "Method not allowed.",
+        });
+    }
 }
