@@ -104,4 +104,17 @@ export default async function handler(req, res) {
             message: "Request body is too large.",
         });
     }
+
+
+    const validation = contactSchema.safeParse(req.body);
+
+    if (!validation.success) {
+        return res.status(400).json({
+            success: false,
+            message: "Please check your input.",
+            errors: validation.error.flatten().fieldErrors,
+        });
+    }
+
+    const { name, email, message } = validation.data;
 }
