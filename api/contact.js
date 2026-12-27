@@ -154,4 +154,22 @@ export default async function handler(req, res) {
             message: "Unable to process your request right now.",
         });
     }
+
+    try {
+        const rateLimit = await checkRateLimit(ip);
+
+        if (!rateLimit.success) {
+            return res.status(429).json({
+                success: false,
+                message: "Too many requests. Please try again later.",
+            });
+        }
+    } catch (error) {
+        console.error("Rate limit error:", error);
+
+        return res.status(503).json({
+            success: false,
+            message: "Service temporarily unavailable.",
+        });
+    }
 }
