@@ -127,4 +127,31 @@ export default async function handler(req, res) {
             message: "Message received successfully.",
         });
     }
+
+    function getClientIp(req) {
+        const forwardedFor = req.headers["x-forwarded-for"];
+
+        const forwardedIp = Array.isArray(forwardedFor)
+            ? forwardedFor[0]?.split(",")[0]?.trim()
+            : forwardedFor?.split(",")[0]?.trim();
+
+        if (forwardedIp) {
+            return forwardedIp;
+        }
+
+        if (process.env.NODE_ENV !== "production") {
+            return req.socket?.remoteAddress || "127.0.0.1";
+        }
+
+        return null;
+    }
+
+    const ip = getClientIp(req);
+
+    if (!ip) {
+        return res.status(503).json({
+            success: false,
+            message: "Unable to process your request right now.",
+        });
+    }
 }
