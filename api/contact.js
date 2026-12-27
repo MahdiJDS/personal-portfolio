@@ -117,4 +117,14 @@ export default async function handler(req, res) {
     }
 
     const { name, email, message } = validation.data;
+
+    if (
+        typeof req.body.website === "string" &&
+        req.body.website.trim() !== ""
+    ) {
+        return res.status(202).json({
+            success: true,
+            message: "Message received successfully.",
+        });
+    }
 }
