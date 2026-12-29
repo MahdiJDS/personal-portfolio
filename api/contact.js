@@ -172,4 +172,28 @@ export default async function handler(req, res) {
             message: "Service temporarily unavailable.",
         });
     }
+
+    let duplicateReservation;
+
+    try {
+        duplicateReservation = await reserveDuplicate({
+            name,
+            email,
+            message,
+        });
+
+        if (duplicateReservation.isDuplicate) {
+            return res.status(409).json({
+                success: false,
+                message: "This message has already been submitted.",
+            });
+        }
+    } catch (error) {
+        console.error("Duplicate detection error:", error);
+
+        return res.status(503).json({
+            success: false,
+            message: "Service temporarily unavailable.",
+        });
+    }
 }
