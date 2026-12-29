@@ -211,6 +211,11 @@ export default async function handler(req, res) {
     } catch (error) {
         console.error("EmailJS sending error:", error);
 
+        try {
+            await releaseDuplicate(duplicateReservation?.key);
+        } catch (redisError) {
+            console.error("Duplicate reservation cleanup error:", redisError);
+        }
 
         return res.status(502).json({
             success: false,
