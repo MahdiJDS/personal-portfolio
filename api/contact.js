@@ -196,4 +196,25 @@ export default async function handler(req, res) {
             message: "Service temporarily unavailable.",
         });
     }
+
+    try {
+        await sendContactEmail({
+            name,
+            email,
+            message,
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Your message has been sent successfully.",
+        });
+    } catch (error) {
+        console.error("EmailJS sending error:", error);
+
+
+        return res.status(502).json({
+            success: false,
+            message: "Unable to send your message. Please try again later.",
+        });
+    }
 }
