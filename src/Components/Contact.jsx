@@ -92,19 +92,36 @@ export default function Contact() {
     const loading = toast.loading("Sending...");
 
     try {
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        data,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          message: data.message,
+          website: data.website || "",
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Failed to send message."
+        );
+      }
 
       toast.dismiss(loading);
       toast.success("Message sent successfully!");
       reset();
-    } catch {
+    } catch (error) {
       toast.dismiss(loading);
-      toast.error("Failed to send message.");
+
+      toast.error(
+        error.message || "Failed to send message."
+      );
     }
   };
 
