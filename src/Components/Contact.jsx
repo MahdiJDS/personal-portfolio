@@ -14,19 +14,25 @@ import {
 const schema = yup.object({
   name: yup
     .string()
+    .trim()
     .min(2, "Name must be at least 2 characters")
     .required("Name is required"),
 
   email: yup
     .string()
+    .trim()
     .email("Invalid email address")
     .required("Email is required"),
 
   message: yup
     .string()
+    .trim()
     .min(10, "Message must be at least 10 characters")
     .max(500, "Message is too long")
     .required("Message is required"),
+
+  // Honeypot field
+  website: yup.string().max(200).default(""),
 });
 
 const CONTACTS = [
@@ -74,6 +80,12 @@ export default function Contact() {
     formState: { isSubmitting, errors },
   } = useForm({
     resolver: yupResolver(schema),
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+      website: "",
+    },
   });
 
   const onSubmit = async (data) => {
@@ -100,9 +112,9 @@ export default function Contact() {
     prefersReducedMotion
       ? {}
       : {
-          viewport: { once: true, amount: 0.2 },
-          ...extra,
-        };
+        viewport: { once: true, amount: 0.2 },
+        ...extra,
+      };
 
   return (
     <section
@@ -179,11 +191,11 @@ export default function Contact() {
               const animationProps = prefersReducedMotion
                 ? {}
                 : {
-                    initial: { opacity: 0, x: -20 },
-                    whileInView: { opacity: 1, x: 0 },
-                    viewport: { once: true },
-                    transition: { delay: i * 0.08 },
-                  };
+                  initial: { opacity: 0, x: -20 },
+                  whileInView: { opacity: 1, x: 0 },
+                  viewport: { once: true },
+                  transition: { delay: i * 0.08 },
+                };
 
               return (
                 <li key={item.label}>
