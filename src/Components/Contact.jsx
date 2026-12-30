@@ -296,6 +296,24 @@ export default function Contact() {
               )}
             </div>
 
+            {/* Honeypot */}
+            <div
+              aria-hidden="true"
+              className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+            >
+              <label htmlFor="contact-website">
+                Leave this field empty
+              </label>
+
+              <input
+                id="contact-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                {...register("website")}
+              />
+            </div>
+
             <div className="flex items-center justify-between">
               <p className="text-xs text-slate-500 dark:text-[#8892A0]">
                 I usually reply within 24 hours.
