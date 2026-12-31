@@ -37,26 +37,26 @@ const contactSchema = z.object({
 
 async function sendContactEmail({ name, email, message }) {
     const {
-        VITE_EMAILJS_SERVICE_ID,
-        VITE_EMAILJS_TEMPLATE_ID,
-        VITE_EMAILJS_PUBLIC_KEY,
-        VITE_EMAILJS_PRIVATE_KEY,
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        EMAILJS_PUBLIC_KEY,
+        EMAILJS_PRIVATE_KEY,
     } = process.env;
 
 
 
     if (
-        !VITE_EMAILJS_SERVICE_ID ||
-        !VITE_EMAILJS_TEMPLATE_ID ||
-        !VITE_EMAILJS_PUBLIC_KEY ||
-        !VITE_EMAILJS_PRIVATE_KEY
+        !EMAILJS_SERVICE_ID ||
+        !EMAILJS_TEMPLATE_ID ||
+        !EMAILJS_PUBLIC_KEY ||
+        !EMAILJS_PRIVATE_KEY
     ) {
         throw new Error("EmailJS environment variables are missing.");
     }
 
     await emailjs.send(
-        VITE_EMAILJS_SERVICE_ID,
-        VITE_EMAILJS_TEMPLATE_ID,
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
         {
             name,
             email,
@@ -64,8 +64,8 @@ async function sendContactEmail({ name, email, message }) {
             reply_to: email,
         },
         {
-            publicKey: VITE_EMAILJS_PUBLIC_KEY,
-            privateKey: VITE_EMAILJS_PRIVATE_KEY,
+            publicKey: EMAILJS_PUBLIC_KEY,
+            privateKey: EMAILJS_PRIVATE_KEY,
         }
     );
 }
